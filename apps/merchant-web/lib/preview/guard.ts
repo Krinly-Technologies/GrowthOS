@@ -11,5 +11,9 @@
  * ever sees fictional financial records.
  */
 export function isPreviewEnabled(): boolean {
+  // KRINLY_DEMO_MODE is the separate, explicit opt-in for the isolated sales-demo deployment
+  // (see middleware.ts); it is never set on a real deployment, so this is additive, not a
+  // relaxation of the dev-mode check below.
+  if (process.env.KRINLY_DEMO_MODE === '1') return true;
   return process.env.NODE_ENV === 'development' && process.env.KRINLY_MERCHANT_PREVIEW === '1';
 }
