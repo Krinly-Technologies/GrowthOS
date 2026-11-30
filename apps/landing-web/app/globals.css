@@ -1,1 +1,245 @@
 @import '@krinly/ui/styles.css';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   GrowthOS public website — "Growth, in motion".
+   Cinematic night chapters alternate with warm editorial ivory chapters. The product UI inside
+   the compositions keeps the B+ app tokens from @krinly/ui so it stays authentic; everything
+   around it uses the site tokens below.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* The public site loads only Latin faces; override the app stacks (which reference Noto). */
+  --kr-font-sans: var(--font-manrope), system-ui, sans-serif;
+  --kr-font-display: var(--font-bricolage), system-ui, sans-serif;
+
+  --site-night: #090e15;
+  --site-night-2: #0e1520;
+  --site-midnight: #111c2d;
+  --site-ivory: #f1f0e9;
+  --site-ivory-2: #e6e4d9;
+  --site-mint: #a8e6bf;
+  --site-snow: #eef2f7; /* primary text on night */
+  --site-fog: #93a0b2; /* secondary text on night — 7.2:1 on --site-night */
+  --site-mist: #5d6a7d; /* tertiary on night, non-essential labels only */
+  --site-hair: rgb(238 242 247 / 0.1);
+  --site-ink: #111c2d;
+  --site-ink-2: #4a5466; /* secondary on ivory — 7:1 */
+  --site-green: #1f6a48; /* growth green as text on ivory — 5.6:1 */
+  --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --site-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-night: var(--site-night);
+  --color-night-2: var(--site-night-2);
+  --color-midnight: var(--site-midnight);
+  --color-ivory: var(--site-ivory);
+  --color-ivory-2: var(--site-ivory-2);
+  --color-mint: var(--site-mint);
+  --color-snow: var(--site-snow);
+  --color-fog: var(--site-fog);
+  --color-mist: var(--site-mist);
+  --color-hair: var(--site-hair);
+  --color-site-ink: var(--site-ink);
+  --color-site-ink-2: var(--site-ink-2);
+  --color-site-green: var(--site-green);
+  --font-serif: var(--font-instrument), 'Iowan Old Style', Georgia, serif;
+  --ease-site: var(--site-ease);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--site-night);
+  }
+  body.site {
+    background: var(--site-night);
+    color: var(--site-snow);
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--site-mint);
+    color: var(--site-midnight);
+  }
+  .site :focus-visible {
+    outline: 2px solid var(--site-mint);
+    outline-offset: 3px;
+  }
+  .site .on-light :focus-visible,
+  .site .on-light:focus-visible {
+    outline-color: var(--accent-strong);
+  }
+}
+
+@layer utilities {
+  /* Monumental display: Bricolage at its largest optical size, slightly condensed. */
+  .type-display {
+    font-family: var(--kr-font-display);
+    font-variation-settings:
+      'opsz' 96,
+      'wdth' 80;
+    font-weight: 620;
+    letter-spacing: -0.024em;
+    line-height: 0.9;
+    font-kerning: normal;
+  }
+  /* Section display: a touch wider and looser for two-line headings. */
+  .type-headline {
+    font-family: var(--kr-font-display);
+    font-variation-settings:
+      'opsz' 72,
+      'wdth' 84;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  .type-eyebrow {
+    font-family: var(--kr-font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .type-lede {
+    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+  }
+  .type-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+  }
+  .site-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ── Tour / story switching ───────────────────────────────────────────────────
+   The scroll-driven product tour needs JavaScript, a wide viewport and permission to move.
+   Everyone else gets the complete static story — same copy, same product compositions. */
+.tour {
+  display: none;
+}
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .js .tour {
+    display: block;
+  }
+  .js .story {
+    display: none;
+  }
+}
+
+/* ── Entrance choreography (CSS, so it runs before hydration and never hides content
+   from non-scripted visitors; the global reduced-motion rule in @krinly/ui flattens it). ── */
+@keyframes site-rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+@keyframes site-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+@keyframes site-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes site-emerge {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9vh, 0) scale(0.94);
+  }
+}
+@keyframes site-veil {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes site-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes site-scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.enter-rise {
+  animation: site-rise 1100ms var(--site-ease) var(--d, 200ms) backwards;
+}
+.enter-fade-up {
+  animation: site-fade-up 900ms var(--site-ease) var(--d, 500ms) backwards;
+}
+.enter-fade {
+  animation: site-fade 700ms ease-out var(--d, 0ms) backwards;
+}
+.enter-emerge {
+  animation: site-emerge 1500ms var(--site-ease) var(--d, 550ms) backwards;
+}
+.enter-veil {
+  animation: site-veil 1700ms var(--site-ease) var(--d, 500ms) both;
+}
+.pulse-ring {
+  animation: site-pulse 1800ms var(--site-ease) infinite;
+}
+.scroll-cue-line {
+  animation: site-scroll-cue 2400ms var(--site-ease-in-out) 1800ms infinite both;
+}
+
+/* ── Editorial chapter: the light comes on. CSS scroll-driven animation as a progressive
+   enhancement; browsers without view timelines simply show the finished state. ── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .editorial-open {
+      animation: editorial-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .scroll-reveal {
+      animation: site-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    .scroll-rise {
+      animation: site-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+@keyframes editorial-open {
+  from {
+    clip-path: inset(0 5vw round 36px 36px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}

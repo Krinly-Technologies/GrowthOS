@@ -1,17 +1,11 @@
 """Deterministic test double for the ChatModel protocol. Used only by tests."""
-
 import asyncio
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TypeVar
-
 from pydantic import BaseModel
-
 from ai_service.model import ModelError
-
 TModel = TypeVar("TModel", bound=BaseModel)
-
-
 @dataclass
 class FakeChatModel:
     """Returns scripted outputs per output type and records every call."""
